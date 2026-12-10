@@ -36,6 +36,25 @@ import 'package:flutter_prime/flutter_prime.dart';
 ```
 
 
+## Migrating to 0.4.0 (Flutter 3.50)
+
+Flutter 3.50 deprecates `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favour of the [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) packages. Those packages contain copies of the widgets and types, not re-exports, so (for example) `material_ui`'s `ThemeData` is a different type from `flutter/material`'s.
+
+From version 0.4.0, `flutter_prime` is built on `material_ui` / `cupertino_ui`. Move your app to them at the same time as you upgrade, or extensions such as `ThemeDataPrime.cupertinoThemeData` won't apply to your types:
+
+```dart
+// Before
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+
+// After
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+```
+
+If you need to stay on the old libraries, keep using `flutter_prime: ^0.3.0`.
+
+
 ## Usage
 
 TODO: add info here
