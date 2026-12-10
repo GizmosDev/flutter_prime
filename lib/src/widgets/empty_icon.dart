@@ -1,6 +1,6 @@
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ignore: unused_import
 import 'package:flutter_prime/flutter_prime.dart';
