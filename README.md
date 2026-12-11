@@ -81,10 +81,16 @@ TODO: add info here
 
 ## Check dependencies
 
-You can check for missing, under-promoted, over-promoted, and unused dependencies using the `dependency_validator` package.
+You can check for missing, under-promoted, over-promoted, and unused dependencies using the [`dependency_validator`](https://pub.dev/packages/dependency_validator) package. Install it once, globally:
 
 ```shell
-dart run dependency_validator
+dart pub global activate dependency_validator
+```
+
+Then run it from the package folder:
+
+```shell
+dart pub global run dependency_validator
 ```
 
 You can upgrade dependencies with the following commands:
@@ -100,10 +106,10 @@ The steps required will depend on details provided by those commands.
 
 ## Linting
 
-If using VS Code, it should keep your Dart files nicely formatted automatically. If you're not using VS Code, you can ensure the code formatted correctly using the command:
+We use Dart's standard formatter with a line width of 160 characters, set by `page_width` in `analysis_options.yaml`. VS Code formats your Dart files automatically if you have format-on-save turned on. Otherwise, run this command, which picks up the line width from `analysis_options.yaml`:
 
 ```shell
-dart format . -l 240
+dart format .
 ```
 
 We also use [`yamllint`](https://github.com/adrienverge/yamllint) to keep our `.yaml` files neat and correct. Run the following command to view any issues with our `.yaml` files:
