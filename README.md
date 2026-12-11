@@ -29,13 +29,22 @@ A library of useful, reusable, methods and extensions for Flutter. Includes [pri
 | [`material_ui`](https://pub.dev/packages/material_ui) | `^1.11.1` |
 | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) | `^1.1.7` |
 
-Supported platforms: Android, iOS, Linux, macOS, Web and Windows.
-
 To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20
 (Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example
 targets iOS 15.0 or later, and on macOS 12.0 or later.
 
 Apps still on `package:flutter/material.dart` / `package:flutter/cupertino.dart`, or on a Flutter version before 3.50, should use `flutter_prime: ^0.3.0` (Flutter 3.27+, Dart 3.8+).
+
+### Supported platforms
+
+| Platform | Supported |
+|---|---|
+| Android | ✅ |
+| iOS | ✅ |
+| Linux | ✅ |
+| macOS | ✅ |
+| Windows | ✅ |
+| Web | ✅ |
 
 
 ## Installation
