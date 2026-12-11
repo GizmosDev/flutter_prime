@@ -139,3 +139,6 @@ app.*.map.json
 # versions but it's not needed for a package and/or sample app, so ignoring it
 # here to reduce any commit noise.
 pubspec.lock
+
+# Local path overrides for unpublished dependencies
+pubspec_overrides.yaml
