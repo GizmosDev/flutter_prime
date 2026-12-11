@@ -5,6 +5,7 @@
 ![github-stars][]
 
 ![badge-platforms][]
+[![badge-flutter]][flutter.dev]
 [![badge-language]][dart.dev]
 [![badge-license]][license]
 
@@ -19,13 +20,31 @@
 A library of useful, reusable, methods and extensions for Flutter. Includes [prime](https://pub.dev/packages/prime), a library of useful, reusable, methods and extensions for Dart.
 
 
+## Requirements
+
+| | Minimum |
+|---|---|
+| Dart SDK | `>=3.14.0 <4.0.0` |
+| Flutter | `>=3.50.0` |
+| [`material_ui`](https://pub.dev/packages/material_ui) | `^1.11.1` |
+| [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) | `^1.1.7` |
+
+Supported platforms: Android, iOS, Linux, macOS, Web and Windows.
+
+To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20
+(Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example
+targets iOS 15.0 or later, and on macOS 12.0 or later.
+
+Apps still on `package:flutter/material.dart` / `package:flutter/cupertino.dart`, or on a Flutter version before 3.50, should use `flutter_prime: ^0.3.0` (Flutter 3.27+, Dart 3.8+).
+
+
 ## Installation
 
 To use this package, add `flutter_prime` as a [dependency in your pubspec.yaml file](https://dart.dev/guides/packages).
 
 ```yaml
 dependencies:
-  flutter_prime: any
+  flutter_prime: ^0.4.0
 ```
 
 
@@ -135,6 +154,7 @@ Please send me suggestions/bug fixes.
 [gizmosdev-logo]: https://gizmos.dev/images/GizmosDevLogo_32@2x.png
 
 [dart.dev]: https://dart.dev
+[flutter.dev]: https://flutter.dev
 [cerebral-gardens]: https://www.cerebralgardens.com/
 [cerebral-gardens-apps]: https://www.cerebralgardens.com/apps/
 
@@ -146,7 +166,8 @@ Please send me suggestions/bug fixes.
 [github-gizmosdev]: https://github.com/GizmosDev
 [twitter-gizmosdev]: https://twitter.com/gizmosdev
 
-[badge-language]: https://img.shields.io/badge/Dart-%3E2.18.x-orange.svg?style=flat
+[badge-language]: https://img.shields.io/badge/Dart-%E2%89%A53.14.0-orange.svg?style=flat
+[badge-flutter]: https://img.shields.io/badge/Flutter-%E2%89%A53.50.0-02569B.svg?style=flat
 [badge-platforms]: https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Web%20%7C%20Windows-lightgray.svg?style=flat
 [badge-license]: https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat
 

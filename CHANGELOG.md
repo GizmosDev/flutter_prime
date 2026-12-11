@@ -87,5 +87,6 @@
   * Migrated from `package:flutter/material.dart` and `package:flutter/cupertino.dart` (deprecated in Flutter 3.50) to the [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) packages. Their types are copies, not re-exports, so extensions such as `ThemeDataPrime` and `ColorPrime` now apply to `material_ui` / `cupertino_ui` types. Apps must migrate to `material_ui` / `cupertino_ui` at the same time. See the README's migration note.
 
 ### Notes:
-  * Updated required Flutter version: `>=3.50.0`
+  * Raised the minimum versions: Dart SDK `>=3.14.0 <4.0.0` and Flutter `>=3.50.0`
   * Added dependencies: `material_ui: ^1.11.1`, `cupertino_ui: ^1.1.7`
+  * Bumped `prime` to `^0.4.0` (Dart 3.14 floor)
