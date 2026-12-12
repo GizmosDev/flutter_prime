@@ -52,6 +52,7 @@ class _ExampleAppState extends State<ExampleApp> {
       showDetails: _showDetails,
       onRandomColor: () => setState(() => _seed = ColorPrime.random()),
       onResetColor: () => setState(() => _seed = defaultSeed),
+      onPickColor: (color) => setState(() => _seed = color),
       onToggleBrightness: () => setState(() => _brightness = _brightness == Brightness.light ? Brightness.dark : Brightness.light),
       onToggleLook: () => setState(() => _useMaterial = !_useMaterial),
       onToggleDetails: () => setState(() => _showDetails = !_showDetails),
@@ -90,6 +91,7 @@ class Showcase extends StatelessWidget {
     required this.showDetails,
     required this.onRandomColor,
     required this.onResetColor,
+    required this.onPickColor,
     required this.onToggleBrightness,
     required this.onToggleLook,
     required this.onToggleDetails,
@@ -101,9 +103,18 @@ class Showcase extends StatelessWidget {
   final bool showDetails;
   final VoidCallback onRandomColor;
   final VoidCallback onResetColor;
+  final ValueChanged<Color> onPickColor;
   final VoidCallback onToggleBrightness;
   final VoidCallback onToggleLook;
   final VoidCallback onToggleDetails;
+
+  // Colours for the Cupertino picker, which shows the picker text style from cupertinoThemeData.
+  static final pickerColors = {
+    'Blue': ColorPrime.fromHex('#3366cc'),
+    'Green': ColorPrime.fromHex('#339966'),
+    'Red': ColorPrime.fromHex('#cc3366'),
+    'Orange': ColorPrime.fromHex('#cc7733'),
+  };
 
   Widget _button(String label, VoidCallback onPressed) {
     return useMaterial ? FilledButton(onPressed: onPressed, child: Text(label)) : CupertinoButton.filled(onPressed: onPressed, child: Text(label));
@@ -137,7 +148,7 @@ class Showcase extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _heading('ColorPrime'),
-          Text('Seed colour: ${seed.toHex()}', key: const Key('seedHex')),
+          Text('Seed colour: ${seed.toHex(includeAlpha: false)}', key: const Key('seedHex')),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -161,12 +172,17 @@ class Showcase extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
+              // Lighten the tint in dark mode so the icon stands out against the dark background.
               ColorFiltered(
-                colorFilter: seed.filter(),
+                colorFilter: (brightness == Brightness.dark ? seed.lighten(percent: 40) : seed).filter(),
                 child: const Icon(Icons.star, size: 48),
               ),
               const SizedBox(width: 8),
-              const Expanded(child: Text('An icon tinted with seed.filter()')),
+              Expanded(
+                child: Text(
+                  brightness == Brightness.dark ? 'An icon tinted with seed.lighten(percent: 40).filter()' : 'An icon tinted with seed.filter()',
+                ),
+              ),
             ],
           ),
 
@@ -181,9 +197,22 @@ class Showcase extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           _button(useMaterial ? 'Switch to Cupertino' : 'Switch to Material', onToggleLook),
+          if (!useMaterial) ...[
+            const SizedBox(height: 8),
+            CupertinoButton(onPressed: onRandomColor, child: const Text('Plain button: random colour')),
+            SizedBox(
+              height: 120,
+              child: CupertinoPicker(
+                key: const Key('colorPicker'),
+                itemExtent: 32,
+                onSelectedItemChanged: (index) => onPickColor(pickerColors.values.elementAt(index)),
+                children: [for (final name in pickerColors.keys) Center(child: Text(name))],
+              ),
+            ),
+          ],
 
           _heading('EmptyIcon'),
-          const Row(children: [Icon(Icons.undo), Icon(Icons.redo), EmptyIcon(), Icon(Icons.delete)]),
+          const Row(spacing: 8, children: [Icon(Icons.undo), Icon(Icons.redo), EmptyIcon(), Icon(Icons.delete)]),
           const SizedBox(height: 4),
           const Text('The gap before the delete icon is an EmptyIcon.'),
 

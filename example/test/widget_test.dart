@@ -19,8 +19,8 @@ void main() {
 
     expect(find.byType(Scaffold), findsOneWidget);
     expect(find.byType(CupertinoPageScaffold), findsNothing);
-    expect(seedHex(tester), 'Seed colour: #ff3366cc');
-    expect(find.text('#3366cc'), findsOneWidget);
+    expect(seedHex(tester), 'Seed colour: #3366cc');
+    expect(find.text('#3366cc'), findsOneWidget); // the seed swatch
     expect(find.byType(EmptyIcon), findsOneWidget);
     expect(find.byType(EmptyView), findsOneWidget);
   });
@@ -29,10 +29,10 @@ void main() {
     await tester.pumpWidget(const ExampleApp());
 
     await tapButton(tester, 'Random colour');
-    expect(seedHex(tester), isNot('Seed colour: #ff3366cc'));
+    expect(seedHex(tester), isNot('Seed colour: #3366cc'));
 
     await tapButton(tester, 'Reset colour');
-    expect(seedHex(tester), 'Seed colour: #ff3366cc');
+    expect(seedHex(tester), 'Seed colour: #3366cc');
   });
 
   testWidgets('Toggle brightness switches between light and dark', (tester) async {
@@ -77,5 +77,24 @@ void main() {
     expect(find.byType(CupertinoPageScaffold), findsOneWidget);
     expect(find.byType(Scaffold), findsNothing);
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('The Cupertino look has a plain button and a colour picker', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    await tapButton(tester, 'Switch to Cupertino');
+    expect(find.byType(CupertinoPicker), findsOneWidget);
+
+    await tapButton(tester, 'Plain button: random colour');
+    expect(seedHex(tester), isNot('Seed colour: #3366cc'));
+
+    // Scroll the picker one item (32 px, plus the touch slop) from Blue to Green.
+    await tester.ensureVisible(find.byKey(const Key('colorPicker')));
+    await tester.drag(find.byKey(const Key('colorPicker')), const Offset(0, -50));
+    await tester.pumpAndSettle();
+    expect(seedHex(tester), 'Seed colour: #339966');
+
+    // The plain button uses Cupertino's 17 pt action text, not a display-size style.
+    final style = DefaultTextStyle.of(tester.element(find.text('Plain button: random colour'))).style;
+    expect(style.fontSize, 17);
   });
 }
