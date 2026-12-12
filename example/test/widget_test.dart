@@ -87,14 +87,38 @@ void main() {
     await tapButton(tester, 'Plain button: random colour');
     expect(seedHex(tester), isNot('Seed colour: #3366cc'));
 
-    // Scroll the picker one item (32 px, plus the touch slop) from Blue to Green.
-    await tester.ensureVisible(find.byKey(const Key('colorPicker')));
-    await tester.drag(find.byKey(const Key('colorPicker')), const Offset(0, -50));
-    await tester.pumpAndSettle();
-    expect(seedHex(tester), 'Seed colour: #339966');
-
     // The plain button uses Cupertino's 17 pt action text, not a display-size style.
     final style = DefaultTextStyle.of(tester.element(find.text('Plain button: random colour'))).style;
     expect(style.fontSize, 17);
+  });
+
+  testWidgets('The Cupertino picker follows seed changes made elsewhere', (tester) async {
+    int pickerRow() => tester.widget<CupertinoPicker>(find.byKey(const Key('colorPicker'))).scrollController!.selectedItem;
+    Future<void> scrollPickerOneRow() async {
+      await tester.ensureVisible(find.byKey(const Key('colorPicker')));
+      await tester.drag(find.byKey(const Key('colorPicker')), const Offset(0, -50));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(const ExampleApp());
+    await tapButton(tester, 'Switch to Cupertino');
+    expect(pickerRow(), 1); // Blue, the default seed
+
+    await scrollPickerOneRow();
+    expect(pickerRow(), 2);
+    expect(seedHex(tester), 'Seed colour: #339966'); // Green
+
+    // A random seed isn't a preset, so the picker moves to Custom.
+    await tapButton(tester, 'Plain button: random colour');
+    expect(pickerRow(), 0);
+
+    // Green can be picked again straight away (Custom, then Blue, then Green).
+    await scrollPickerOneRow();
+    await scrollPickerOneRow();
+    expect(seedHex(tester), 'Seed colour: #339966');
+
+    // Reset colour moves the picker back to Blue.
+    await tapButton(tester, 'Reset colour');
+    expect(pickerRow(), 1);
   });
 }

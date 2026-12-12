@@ -108,14 +108,6 @@ class Showcase extends StatelessWidget {
   final VoidCallback onToggleLook;
   final VoidCallback onToggleDetails;
 
-  // Colours for the Cupertino picker, which shows the picker text style from cupertinoThemeData.
-  static final pickerColors = {
-    'Blue': ColorPrime.fromHex('#3366cc'),
-    'Green': ColorPrime.fromHex('#339966'),
-    'Red': ColorPrime.fromHex('#cc3366'),
-    'Orange': ColorPrime.fromHex('#cc7733'),
-  };
-
   Widget _button(String label, VoidCallback onPressed) {
     return useMaterial ? FilledButton(onPressed: onPressed, child: Text(label)) : CupertinoButton.filled(onPressed: onPressed, child: Text(label));
   }
@@ -200,15 +192,7 @@ class Showcase extends StatelessWidget {
           if (!useMaterial) ...[
             const SizedBox(height: 8),
             CupertinoButton(onPressed: onRandomColor, child: const Text('Plain button: random colour')),
-            SizedBox(
-              height: 120,
-              child: CupertinoPicker(
-                key: const Key('colorPicker'),
-                itemExtent: 32,
-                onSelectedItemChanged: (index) => onPickColor(pickerColors.values.elementAt(index)),
-                children: [for (final name in pickerColors.keys) Center(child: Text(name))],
-              ),
-            ),
+            SeedPicker(seed: seed, onPickColor: onPickColor),
           ],
 
           _heading('EmptyIcon'),
@@ -220,6 +204,73 @@ class Showcase extends StatelessWidget {
           _button(showDetails ? 'Hide details' : 'Show details', onToggleDetails),
           const SizedBox(height: 8),
           showDetails ? const Text('These details are shown in place of an EmptyView.') : const EmptyView(),
+        ],
+      ),
+    );
+  }
+}
+
+/// A Cupertino picker of preset seed colours, which shows the picker text style from cupertinoThemeData.
+///
+/// The first row, "Custom", is selected whenever the seed isn't one of the presets, e.g. after Random colour.
+class SeedPicker extends StatefulWidget {
+  const SeedPicker({super.key, required this.seed, required this.onPickColor});
+
+  final Color seed;
+  final ValueChanged<Color> onPickColor;
+
+  static final presets = {
+    'Blue': ColorPrime.fromHex('#3366cc'),
+    'Green': ColorPrime.fromHex('#339966'),
+    'Red': ColorPrime.fromHex('#cc3366'),
+    'Orange': ColorPrime.fromHex('#cc7733'),
+  };
+
+  /// The picker row for [seed]: its preset's row, or 0 ("Custom").
+  static int rowFor(Color seed) => presets.values.toList().indexOf(seed) + 1;
+
+  @override
+  State<SeedPicker> createState() => _SeedPickerState();
+}
+
+class _SeedPickerState extends State<SeedPicker> {
+  late final _controller = FixedExtentScrollController(initialItem: SeedPicker.rowFor(widget.seed));
+
+  @override
+  void didUpdateWidget(SeedPicker oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // Follow seed changes made elsewhere. When the change came from this picker the row already matches.
+    final row = SeedPicker.rowFor(widget.seed);
+    if (widget.seed != oldWidget.seed && row != _controller.selectedItem) {
+      // Jump after this frame: jumping notifies onSelectedItemChanged, which mustn't run during a build.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _controller.hasClients) _controller.jumpToItem(row);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 120,
+      child: CupertinoPicker(
+        key: const Key('colorPicker'),
+        scrollController: _controller,
+        itemExtent: 32,
+        onSelectedItemChanged: (row) {
+          // Row 0 ("Custom") keeps the current seed.
+          if (row > 0) widget.onPickColor(SeedPicker.presets.values.elementAt(row - 1));
+        },
+        children: [
+          const Center(child: Text('Custom')),
+          for (final name in SeedPicker.presets.keys) Center(child: Text(name)),
         ],
       ),
     );
