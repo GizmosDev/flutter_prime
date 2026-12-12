@@ -1,8 +1,8 @@
-## 0.0.1-alpha.1
+## 0.0.1-alpha.1 - 2022/12/08
 
 * Initial pre-release
 
-## 0.0.1-alpha.2
+## 0.0.1-alpha.2 - 2022/12/14
 
 ### Additions:
 
@@ -17,7 +17,7 @@
   * `ThemeDataPrime`:
     * `cupertinoThemeData`: Build a `CupertinoThemeData` object based on a `ThemeData`.
 
-## 0.0.1-alpha.3
+## 0.0.1-alpha.3 - 2023/04/18
 
 ### Additions:
 
@@ -27,12 +27,12 @@
     * `darken`: Instance method that returns [Color] that is darker by either a specified amount or percentage.
     * `lighten`: Instance method that returns [Color] that is lighter by either a specified amount or percentage.
 
-## 0.0.1-alpha.4
+## 0.0.1-alpha.4 - 2024/02/12
 
 ### Notes:
   * Renamed the `build.sh` script to `prebuild.sh` to be more accurate.
 
-## 0.0.1-alpha.5
+## 0.0.1-alpha.5 - 2024/06/14
 
 ### Additions:
 
@@ -55,7 +55,7 @@
   * Bumped dependencies
   * Dropped `-alpha` pre-release tag in the version number
 
-## 0.3.0 - 2025/10/14
+## 0.3.0 - 2025/10/15
 
 ### Notes:
   * Updated required SDK version: `>=3.8.0 <4.0.0`
