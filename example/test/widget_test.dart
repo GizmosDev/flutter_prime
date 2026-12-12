@@ -1,19 +1,77 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_prime/flutter_prime.dart';
 import 'package:flutter_prime_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+String seedHex(WidgetTester tester) => tester.widget<Text>(find.byKey(const Key('seedHex'))).data!;
+
+Future<void> tapButton(WidgetTester tester, String label) async {
+  await tester.ensureVisible(find.text(label));
+  await tester.tap(find.text(label));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  testWidgets('The counter starts at 0 and the + button increments it', (tester) async {
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Starts in the Material look on Android and shows the seed colour', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
 
-    expect(find.text('Flutter Demo Home Page'), findsOneWidget);
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(Scaffold), findsOneWidget);
+    expect(find.byType(CupertinoPageScaffold), findsNothing);
+    expect(seedHex(tester), 'Seed colour: #ff3366cc');
+    expect(find.text('#3366cc'), findsOneWidget);
+    expect(find.byType(EmptyIcon), findsOneWidget);
+    expect(find.byType(EmptyView), findsOneWidget);
+  });
 
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('Random colour changes the seed and Reset colour restores it', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
 
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tapButton(tester, 'Random colour');
+    expect(seedHex(tester), isNot('Seed colour: #ff3366cc'));
+
+    await tapButton(tester, 'Reset colour');
+    expect(seedHex(tester), 'Seed colour: #ff3366cc');
+  });
+
+  testWidgets('Toggle brightness switches between light and dark', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    expect(find.textContaining('Brightness: light'), findsOneWidget);
+
+    await tapButton(tester, 'Toggle brightness');
+    expect(find.textContaining('Brightness: dark'), findsOneWidget);
+  });
+
+  testWidgets('Switches between the Material and Cupertino looks', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+
+    await tapButton(tester, 'Switch to Cupertino');
+    expect(find.byType(CupertinoPageScaffold), findsOneWidget);
+    expect(find.byType(Scaffold), findsNothing);
+
+    await tapButton(tester, 'Switch to Material');
+    expect(find.byType(Scaffold), findsOneWidget);
+  });
+
+  testWidgets('Show details replaces the EmptyView', (tester) async {
+    await tester.pumpWidget(const ExampleApp());
+    const details = 'These details are shown in place of an EmptyView.';
+    expect(find.text(details), findsNothing);
+
+    await tapButton(tester, 'Show details');
+    expect(find.text(details), findsOneWidget);
+
+    await tapButton(tester, 'Hide details');
+    expect(find.text(details), findsNothing);
+  });
+
+  testWidgets('Starts in the Cupertino look on iOS', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    await tester.pumpWidget(const ExampleApp());
+
+    expect(find.byType(CupertinoPageScaffold), findsOneWidget);
+    expect(find.byType(Scaffold), findsNothing);
+    debugDefaultTargetPlatformOverride = null;
   });
 }

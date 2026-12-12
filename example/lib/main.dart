@@ -1,115 +1,198 @@
+//
+//  flutter_prime_example
+//
+//  Copyright (c) 2022-2026, Dave Wood, Cerebral Gardens.
+//  All rights reserved.
+//  Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
+//
+
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:flutter_prime/flutter_prime.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(const ExampleApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+/// A tour of flutter_prime that runs in either the Material or the Cupertino look.
+class ExampleApp extends StatefulWidget {
+  const ExampleApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  State<ExampleApp> createState() => _ExampleAppState();
+}
+
+class _ExampleAppState extends State<ExampleApp> {
+  static const title = 'flutter_prime';
+  static final defaultSeed = ColorPrime.fromHex('#3366cc');
+
+  // Start in the Cupertino look on Apple platforms and Material elsewhere; the in-app button switches between them.
+  // defaultTargetPlatform, unlike dart:io's Platform, also works on the web.
+  bool _useMaterial = switch (defaultTargetPlatform) {
+    TargetPlatform.iOS || TargetPlatform.macOS => false,
+    _ => true,
+  };
+
+  // Start with the platform's light or dark setting.
+  Brightness _brightness = BrightnessPrime.platformBrightness;
+
+  Color _seed = defaultSeed;
+  bool _showDetails = false;
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // Try running your application with "flutter run". You'll see the
-        // application has a blue toolbar. Then, without quitting the app, try
-        // changing the primarySwatch below to Colors.green and then invoke
-        // "hot reload" (press "r" in the console where you ran "flutter run",
-        // or simply save your changes to "hot reload" in a Flutter IDE).
-        // Notice that the counter didn't reset back to zero; the application
-        // is not restarted.
-        primarySwatch: Colors.blue,
+    final theme = ThemeData(colorSchemeSeed: _seed, brightness: _brightness);
+
+    final showcase = Showcase(
+      useMaterial: _useMaterial,
+      brightness: _brightness,
+      seed: _seed,
+      showDetails: _showDetails,
+      onRandomColor: () => setState(() => _seed = ColorPrime.random()),
+      onResetColor: () => setState(() => _seed = defaultSeed),
+      onToggleBrightness: () => setState(() => _brightness = _brightness == Brightness.light ? Brightness.dark : Brightness.light),
+      onToggleLook: () => setState(() => _useMaterial = !_useMaterial),
+      onToggleDetails: () => setState(() => _showDetails = !_showDetails),
+    );
+
+    if (_useMaterial) {
+      return MaterialApp(
+        title: title,
+        theme: theme,
+        home: Scaffold(
+          appBar: AppBar(title: const Text(title)),
+          body: SafeArea(child: showcase),
+        ),
+      );
+    }
+
+    // ThemeDataPrime.cupertinoThemeData gives the Cupertino look the same colours as the Material theme.
+    return CupertinoApp(
+      title: title,
+      theme: theme.cupertinoThemeData,
+      home: CupertinoPageScaffold(
+        navigationBar: const CupertinoNavigationBar(middle: Text(title)),
+        child: SafeArea(child: showcase),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
+/// The example's single screen: one section per flutter_prime extension or widget.
+class Showcase extends StatelessWidget {
+  const Showcase({
+    super.key,
+    required this.useMaterial,
+    required this.brightness,
+    required this.seed,
+    required this.showDetails,
+    required this.onRandomColor,
+    required this.onResetColor,
+    required this.onToggleBrightness,
+    required this.onToggleLook,
+    required this.onToggleDetails,
+  });
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
+  final bool useMaterial;
+  final Brightness brightness;
+  final Color seed;
+  final bool showDetails;
+  final VoidCallback onRandomColor;
+  final VoidCallback onResetColor;
+  final VoidCallback onToggleBrightness;
+  final VoidCallback onToggleLook;
+  final VoidCallback onToggleDetails;
 
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
+  Widget _button(String label, VoidCallback onPressed) {
+    return useMaterial ? FilledButton(onPressed: onPressed, child: Text(label)) : CupertinoButton.filled(onPressed: onPressed, child: Text(label));
+  }
 
-  final String title;
+  Widget _heading(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 24, bottom: 8),
+      child: Text(text, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+    );
+  }
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
+  Widget _swatch(String label, Color color) {
+    return Expanded(
+      child: Column(
+        children: [
+          Container(height: 48, color: color),
+          const SizedBox(height: 4),
+          Text(label, style: const TextStyle(fontSize: 12)),
+          Text(color.toHex(includeAlpha: false), style: const TextStyle(fontSize: 12)),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _heading('ColorPrime'),
+          Text('Seed colour: ${seed.toHex()}', key: const Key('seedHex')),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _button('Random colour', onRandomColor),
+              _button('Reset colour', onResetColor),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            spacing: 4,
+            children: [
+              _swatch('darken 40%', seed.darken(percent: 40)),
+              _swatch('darken 20%', seed.darken(percent: 20)),
+              _swatch('seed', seed),
+              _swatch('lighten 20%', seed.lighten(percent: 20)),
+              _swatch('lighten 40%', seed.lighten(percent: 40)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              ColorFiltered(
+                colorFilter: seed.filter(),
+                child: const Icon(Icons.star, size: 48),
+              ),
+              const SizedBox(width: 8),
+              const Expanded(child: Text('An icon tinted with seed.filter()')),
+            ],
+          ),
+
+          _heading('BrightnessPrime'),
+          Text('Brightness: ${brightness.name}, matches the platform: ${brightness.isPlatformBrightness ? 'yes' : 'no'}'),
+          const SizedBox(height: 8),
+          _button('Toggle brightness', onToggleBrightness),
+
+          _heading('ThemeDataPrime'),
+          Text(
+            useMaterial ? 'Showing the Material look.' : 'Showing the Cupertino look, themed with ThemeData.cupertinoThemeData.',
+          ),
+          const SizedBox(height: 8),
+          _button(useMaterial ? 'Switch to Cupertino' : 'Switch to Material', onToggleLook),
+
+          _heading('EmptyIcon'),
+          const Row(children: [Icon(Icons.undo), Icon(Icons.redo), EmptyIcon(), Icon(Icons.delete)]),
+          const SizedBox(height: 4),
+          const Text('The gap before the delete icon is an EmptyIcon.'),
+
+          _heading('EmptyView'),
+          _button(showDetails ? 'Hide details' : 'Show details', onToggleDetails),
+          const SizedBox(height: 8),
+          showDetails ? const Text('These details are shown in place of an EmptyView.') : const EmptyView(),
+        ],
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Invoke "debug painting" (press "p" in the console, choose the
-          // "Toggle Debug Paint" action from the Flutter Inspector in Android
-          // Studio, or the "Toggle Debug Paint" command in Visual Studio Code)
-          // to see the wireframe for each widget.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
 }
