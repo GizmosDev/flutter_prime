@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 // ignore: unused_import
 import 'package:flutter_prime/flutter_prime.dart';
 
+/// Helpers for comparing a [Brightness] with the platform's current setting.
 extension BrightnessPrime on Brightness {
   /// Return the current platform [Brightness] setting, without a [BuildContext].
   static Brightness get platformBrightness {

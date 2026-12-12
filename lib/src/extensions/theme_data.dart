@@ -6,7 +6,10 @@ import 'package:material_ui/material_ui.dart';
 // ignore: unused_import
 import 'package:flutter_prime/flutter_prime.dart';
 
+/// Helpers for using a Material [ThemeData] with Cupertino widgets.
 extension ThemeDataPrime on ThemeData {
+  /// Return a [CupertinoThemeData] built from this theme's brightness, [ColorScheme] and [TextTheme],
+  /// so Cupertino widgets match the Material theme.
   CupertinoThemeData get cupertinoThemeData {
     return CupertinoThemeData(
       brightness: brightness,

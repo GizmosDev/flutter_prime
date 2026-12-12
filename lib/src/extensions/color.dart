@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 // ignore: unused_import
 import 'package:flutter_prime/flutter_prime.dart';
 
+/// Helpers for creating, converting and adjusting [Color] values.
 extension ColorPrime on Color {
   /// Create a [Color] from a string in the format `aabbcc` or `ffaabbcc` with
   /// an optional leading `#`.
