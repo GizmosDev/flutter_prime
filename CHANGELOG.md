@@ -32,10 +32,6 @@
 ### Notes:
   * Renamed the `build.sh` script to `prebuild.sh` to be more accurate.
 
-### Additions:
-
-#### Extensions:
-
 ## 0.0.1-alpha.5
 
 ### Additions:
@@ -43,7 +39,6 @@
 #### Extensions:
   * `ColorPrime`:
     * `random`: Instance method that returns a randomized [Color].
-
 
 ## 0.1.0-alpha.6 - 2025/05/15
 
@@ -54,32 +49,17 @@
   * Updated various deprecated API's to their current replacements
   * Updated build scripts (Gradle etc)
 
-### Additions:
-
-#### Extensions:
-
-
 ## 0.2.0 - 2025/05/30
 
 ### Notes:
   * Bumped dependencies
   * Dropped `-alpha` pre-release tag in the version number
 
-### Additions:
-
-#### Extensions:
-
-
 ## 0.3.0 - 2025/10/14
 
 ### Notes:
   * Updated required SDK version: `>=3.8.0 <4.0.0`
   * Bumped dependencies
-
-### Additions:
-
-#### Extensions:
-
 
 ## 0.4.0 - 2026/12/12
 
