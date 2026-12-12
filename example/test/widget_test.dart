@@ -45,13 +45,17 @@ void main() {
 
   testWidgets('Switches between the Material and Cupertino looks', (tester) async {
     await tester.pumpWidget(const ExampleApp());
+    await tapButton(tester, 'Random colour');
+    final seed = seedHex(tester);
 
     await tapButton(tester, 'Switch to Cupertino');
     expect(find.byType(CupertinoPageScaffold), findsOneWidget);
     expect(find.byType(Scaffold), findsNothing);
+    expect(seedHex(tester), seed);
 
     await tapButton(tester, 'Switch to Material');
     expect(find.byType(Scaffold), findsOneWidget);
+    expect(seedHex(tester), seed);
   });
 
   testWidgets('Show details replaces the EmptyView', (tester) async {
