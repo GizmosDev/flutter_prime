@@ -5,8 +5,8 @@
 ![github-stars][]
 
 ![badge-platforms][]
-[![badge-flutter]][flutter.dev]
 [![badge-language]][dart.dev]
+[![badge-flutter]][flutter.dev]
 [![badge-license]][license]
 
 [![badge-sponsors]][cerebral-gardens]
@@ -33,7 +33,8 @@ To build the included example app on Android you need Gradle 9.5.0, Android Grad
 (Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example
 targets iOS 15.0 or later, and on macOS 12.0 or later.
 
-Apps still on `package:flutter/material.dart` / `package:flutter/cupertino.dart`, or on a Flutter version before 3.50, should use `flutter_prime: ^0.3.0` (Flutter 3.27+, Dart 3.8+).
+Apps still on `package:flutter/material.dart` / `package:flutter/cupertino.dart`, or on a Flutter version before 3.50,
+should use `flutter_prime: ^0.3.0` (Flutter 3.27+, Dart 3.8+).
 
 ### Supported platforms
 
@@ -46,6 +47,9 @@ Apps still on `package:flutter/material.dart` / `package:flutter/cupertino.dart`
 | Windows | ✅ |
 | Web | ✅ |
 
+Tested on every platform: the example app built and run with Flutter 3.50 on Android, iOS, Linux, macOS, Windows
+and the web (JavaScript and WebAssembly).
+
 
 ## Installation
 
@@ -54,13 +58,6 @@ To use this package, add `flutter_prime` as a [dependency in your pubspec.yaml f
 ```yaml
 dependencies:
   flutter_prime: ^0.4.0
-```
-
-
-## Import the library
-
-```dart
-import 'package:flutter_prime/flutter_prime.dart';
 ```
 
 
@@ -81,6 +78,13 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 ```
 
 If you need to stay on the old libraries, keep using `flutter_prime: ^0.3.0`.
+
+
+## Import the library
+
+```dart
+import 'package:flutter_prime/flutter_prime.dart';
+```
 
 
 ## Usage
@@ -183,7 +187,7 @@ Please send me suggestions/bug fixes.
 
 [badge-language]: https://img.shields.io/badge/Dart-%E2%89%A53.14.0-orange.svg?style=flat
 [badge-flutter]: https://img.shields.io/badge/Flutter-%E2%89%A53.50.0-02569B.svg?style=flat
-[badge-platforms]: https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Web%20%7C%20Windows-lightgray.svg?style=flat
+[badge-platforms]: https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Web-lightgray.svg?style=flat
 [badge-license]: https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat
 
 [badge-githubsponsors]: https://img.shields.io/badge/GitHub-DaveWoodCom-blue.svg?style=flat
