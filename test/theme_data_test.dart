@@ -1,5 +1,7 @@
 // ignore_for_file: avoid_print
 
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 // ignore: unused_import
@@ -10,9 +12,47 @@ void main() {
   group('ThemeDataPrime Tests', () {
     setUp(() {});
 
-    test('ThemeDataPrime.cupertinoThemeData Tests', () {
-      //
-    });
+    // WCAG contrast ratio between two colours.
+    double contrast(Color a, Color b) {
+      final la = a.computeLuminance();
+      final lb = b.computeLuminance();
+      return (max(la, lb) + 0.05) / (min(la, lb) + 0.05);
+    }
+
+    final seeds = [const Color(0xff3366cc), const Color(0xffc4f15f), const Color(0xffcc3366), const Color(0xff222222)];
+
+    for (final brightness in Brightness.values) {
+      for (final seed in seeds) {
+        test('cupertinoThemeData nav bar is readable (${brightness.name}, ${seed.toHex()})', () {
+          final theme = ThemeData(colorSchemeSeed: seed, brightness: brightness);
+          final cupertino = theme.cupertinoThemeData;
+          final bar = cupertino.barBackgroundColor;
+          final text = cupertino.textTheme;
+
+          expect(bar, theme.colorScheme.surfaceContainer);
+          expect(contrast(text.navTitleTextStyle.color!, bar), greaterThanOrEqualTo(4.5));
+          expect(contrast(text.navLargeTitleTextStyle.color!, bar), greaterThanOrEqualTo(4.5));
+          expect(contrast(text.navActionTextStyle.color!, bar), greaterThanOrEqualTo(3.0));
+        });
+      }
+
+      test('cupertinoThemeData uses Cupertino text sizes for actions and pickers (${brightness.name})', () {
+        final text = ThemeData(brightness: brightness).cupertinoThemeData.textTheme;
+
+        expect(text.actionTextStyle.fontSize, 17);
+        expect(text.pickerTextStyle.fontSize, 21);
+        expect(text.dateTimePickerTextStyle.fontSize, 21);
+      });
+
+      test('cupertinoThemeData keeps the brightness and primary colour (${brightness.name})', () {
+        final theme = ThemeData(colorSchemeSeed: const Color(0xff3366cc), brightness: brightness);
+        final cupertino = theme.cupertinoThemeData;
+
+        expect(cupertino.brightness, brightness);
+        expect(cupertino.primaryColor, theme.colorScheme.primary);
+        expect(cupertino.scaffoldBackgroundColor, theme.colorScheme.surface);
+      });
+    }
 
     test('Misc Tests', () {
       //
