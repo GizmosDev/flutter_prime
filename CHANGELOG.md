@@ -67,9 +67,14 @@
   * Migrated from `package:flutter/material.dart` and `package:flutter/cupertino.dart` (deprecated in Flutter 3.50) to the [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) packages. Their types are copies, not re-exports, so extensions such as `ThemeDataPrime` and `ColorPrime` now apply to `material_ui` / `cupertino_ui` types. Apps must migrate to `material_ui` / `cupertino_ui` at the same time. See the README's migration note.
   * Removed the unused `GizmosDevFlutterPrime` class.
 
+### Fixes:
+  * `ThemeDataPrime.cupertinoThemeData`: the navigation bar now uses `colorScheme.surfaceContainer` (a neutral bar, as on iOS) with `onSurface` titles and `primary` actions. It used to fill with `colorScheme.primary` while keeping `onSurface` text, which made the title almost unreadable once the bar filled in on scroll.
+  * `ThemeDataPrime.cupertinoThemeData`: action, picker and date/time picker text now use Cupertino's default sizes (17, 21 and 21 points) instead of `displaySmall` (about 36 points), which made plain `CupertinoButton`s and pickers huge.
+
 ### Notes:
   * Raised the minimum versions: Dart SDK `>=3.14.0 <4.0.0` and Flutter `>=3.50.0`
   * Added dependencies: `material_ui: ^1.11.1`, `cupertino_ui: ^1.1.7`
   * `prime` is now a dev dependency only (used by the tests), bumped to `^0.4.0`
   * The example app is now a tour of every extension and widget, in either the Material or the Cupertino look
   * The README's Usage section now documents each extension and widget
+  * The example's desktop app is now named `flutter_prime_example`. If you've built the example before, run `flutter clean` in `example/` first, or CMake fails on the old binary name
