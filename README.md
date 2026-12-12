@@ -109,9 +109,9 @@ dart pub global run dependency_validator
 You can upgrade dependencies with the following commands:
 
 ```shell
-dart pub upgrade
-dart pub outdated
-dart pub upgrade --major-versions
+flutter pub upgrade
+flutter pub outdated
+flutter pub upgrade --major-versions
 ```
 
 The steps required will depend on details provided by those commands.
@@ -138,7 +138,7 @@ Our rules configuration is in the `.yamllint.yaml` file. If you run `yamllint` f
 VS Code will display hints inline when the dart analyzer detects an issue with the code. You can manually run the analyzer to view all of the issues at once with the command:
 
 ```shell
-dart analyze .
+flutter analyze .
 ```
 
 You can then fix the issues manually, or in most cases, use a built-in quick fix to correct the issue. Use the following command to see the issues that can be fixed automatically:
