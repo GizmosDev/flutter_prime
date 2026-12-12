@@ -17,7 +17,7 @@
 [![badge-twitter]][twitter-davewoodx]
 [![badge-twitter-gizmosdev]][twitter-gizmosdev]
 
-A library of useful, reusable, methods and extensions for Flutter. Includes [prime](https://pub.dev/packages/prime), a library of useful, reusable, methods and extensions for Dart.
+A library of useful, reusable, methods and extensions for Flutter. For plain Dart, see its companion package [prime](https://pub.dev/packages/prime).
 
 
 ## Requirements
