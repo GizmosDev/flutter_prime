@@ -71,3 +71,5 @@
   * Raised the minimum versions: Dart SDK `>=3.14.0 <4.0.0` and Flutter `>=3.50.0`
   * Added dependencies: `material_ui: ^1.11.1`, `cupertino_ui: ^1.1.7`
   * `prime` is now a dev dependency only (used by the tests), bumped to `^0.4.0`
+  * The example app is now a tour of every extension and widget, in either the Material or the Cupertino look
+  * The README's Usage section now documents each extension and widget

@@ -89,7 +89,78 @@ import 'package:flutter_prime/flutter_prime.dart';
 
 ## Usage
 
-TODO: add info here
+`flutter_prime` adds extension methods to Flutter's `Color`, `Brightness` and `ThemeData` types, plus two small
+widgets. Once the library is imported, the extensions are available on any value of those types. For a runnable tour of
+everything below, see the [example app](example/lib/main.dart).
+
+### Colors
+
+```dart
+final blue = ColorPrime.fromHex('#3366cc');       // Color(0xff3366cc) (the leading # is optional)
+ColorPrime.fromHex('803366cc');                   // Color(0x803366cc) (8 digits include the alpha)
+ColorPrime.random();                              // a random opaque colour
+ColorPrime.random(alpha: 0.5);                    // a random colour at 50% opacity
+
+blue.toHex();                                     // '#ff3366cc'
+blue.toHex(includeAlpha: false);                  // '#3366cc'
+blue.toHex(leadingHashSign: false);               // 'ff3366cc'
+
+blue.darken(percent: 20);                         // #2952a3 (moves each channel 20% toward black)
+blue.lighten(percent: 20);                        // #5c85d6 (moves each channel 20% toward white)
+blue.darken(amount: 0.1);                         // lowers the HSL lightness by 0.1
+blue.lighten(amount: 0.1);                        // raises the HSL lightness by 0.1
+```
+
+`darken` and `lighten` take either a `percent` from 1 to 100 or an `amount` from 0 to 1.
+
+`filter` returns a `ColorFilter`, which tints a widget such as an icon or image (`BlendMode.srcIn` by default):
+
+```dart
+ColorFiltered(
+  colorFilter: blue.filter(),
+  child: Image.asset('assets/logo.png'),
+);
+```
+
+### Brightness
+
+```dart
+BrightnessPrime.platformBrightness;               // the device's current light or dark setting, no BuildContext needed
+Brightness.dark.isPlatformBrightness;             // true when the device is in dark mode
+```
+
+### Cupertino themes
+
+`cupertinoThemeData` builds a `CupertinoThemeData` from a Material `ThemeData`, so an app that can show either look
+keeps the same colours and text styles in both:
+
+```dart
+final theme = ThemeData(colorSchemeSeed: blue);
+
+MaterialApp(theme: theme, home: const HomePage());
+CupertinoApp(theme: theme.cupertinoThemeData, home: const HomePage());
+```
+
+### Widgets
+
+`EmptyView` takes up no space. Use it to end a widget tree, or where a widget is required but there's nothing to show:
+
+```dart
+showDetails ? const DetailsCard() : const EmptyView();
+```
+
+`EmptyIcon` is invisible but takes up the same space as an icon. Use it to space out groups of icon buttons:
+
+```dart
+Row(
+  children: [
+    IconButton(icon: const Icon(Icons.undo), onPressed: undo),
+    IconButton(icon: const Icon(Icons.redo), onPressed: redo),
+    const EmptyIcon(),
+    IconButton(icon: const Icon(Icons.delete), onPressed: delete),
+  ],
+);
+```
 
 
 ## Check dependencies
